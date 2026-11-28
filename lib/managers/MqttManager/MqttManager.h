@@ -4,7 +4,7 @@
 #include <Arduino.h>
 #include <PubSubClient.h>
 #include <WiFiS3.h>
-#include "Config.h"
+#include "config/Config.h"
 
 class MqttManager
 {
