@@ -29,12 +29,11 @@ public:
 
     void loop();
 
-    bool publish(const char* payload);
+    bool publish(const char* payload, const char* topic);
 
 private:
     const char* _host = MQTT_BROKER;
     const uint16_t _port = MQTT_PORT;
-    const char* _topic = MQTT_TOPIC;
 
     PubSubClient _client;
 };

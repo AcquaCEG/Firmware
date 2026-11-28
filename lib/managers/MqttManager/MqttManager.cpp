@@ -51,10 +51,10 @@ void MqttManager::loop()
     _client.loop();
 }
 
-bool MqttManager::publish(const char* payload)
+bool MqttManager::publish(const char* payload, const char* topic)
 {
     if (!_client.connected())
         return false;
         
-    return _client.publish(_topic, payload);
+    return _client.publish(topic, payload);
 }
