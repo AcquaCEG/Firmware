@@ -33,17 +33,16 @@ bool MqttManager::isConnected()
 
 void MqttManager::reconnect(const char* clientId, const char* username, const char* password)
 {
-    static unsigned long ultimaTentativa = 0;
-
     if (_client.connected())
         return;
 
-    if (millis() - ultimaTentativa < 5000)
-        return;
+    static unsigned long ultimaTentativa = 0;
 
-    ultimaTentativa = millis();
-
-    connect(clientId, username, password);
+    if (millis() - ultimaTentativa >= 5000)
+    {
+        ultimaTentativa = millis();
+        connect(clientId, username, password);
+    }
 }
 
 void MqttManager::loop()
