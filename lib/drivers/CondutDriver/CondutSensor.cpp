@@ -18,7 +18,7 @@ void CondutSensor::iniciarLeituras()
     _quantidadeAmostras = 0;
 }
 
-void CondutSensor::coletarAmostra()
+float CondutSensor::coletarAmostra()
 {
     _amostras[_indice] = analogRead(_pino);
 
@@ -29,6 +29,8 @@ void CondutSensor::coletarAmostra()
 
     if (_quantidadeAmostras < TOTAL_AMOSTRAS)
         _quantidadeAmostras++;
+
+    return calcularMediaADC();
 }
 
 bool CondutSensor::leiturasConcluidas()

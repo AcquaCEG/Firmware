@@ -18,7 +18,7 @@ void PhSensor::iniciarLeituras()
     _quantidadeAmostras = 0;
 }
 
-void PhSensor::coletarAmostra()
+float PhSensor::coletarAmostra()
 {
     _amostras[_indice] = analogRead(_pino);
 
@@ -29,6 +29,8 @@ void PhSensor::coletarAmostra()
 
     if (_quantidadeAmostras < TOTAL_AMOSTRAS)
         _quantidadeAmostras++;
+
+    return calcularMediaADC();
 }
 
 bool PhSensor::leiturasConcluidas()

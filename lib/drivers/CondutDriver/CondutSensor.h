@@ -13,7 +13,7 @@ public:
 
     void iniciarLeituras();
 
-    void coletarAmostra();
+    float coletarAmostra();
 
     bool leiturasConcluidas();
 
