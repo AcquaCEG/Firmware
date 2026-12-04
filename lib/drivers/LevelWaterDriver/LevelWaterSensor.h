@@ -1,10 +1,10 @@
 #pragma once
 #include <Arduino.h>
 
-class SensorNivelAgua {
+class LevelWaterSensor {
 public:
     // nivelComAgua: HIGH ou LOW, conforme o seu sensor sinaliza "tem água"
-    explicit SensorNivelAgua(uint8_t pino, uint8_t nivelComAgua = HIGH);
+    explicit LevelWaterSensor(uint8_t pino, uint8_t nivelComAgua = HIGH);
 
     void begin();
     bool temAgua() const;

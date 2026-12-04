@@ -1,12 +1,12 @@
 #include "LevelWaterSensor.h"
 
-SensorNivelAgua::SensorNivelAgua(uint8_t pino, uint8_t nivelComAgua)
+LevelWaterSensor::LevelWaterSensor(uint8_t pino, uint8_t nivelComAgua)
     : _pino(pino), _nivelComAgua(nivelComAgua) {}
 
-void SensorNivelAgua::begin() {
+void LevelWaterSensor::begin() {
     pinMode(_pino, INPUT_PULLDOWN);   // evita o pino flutuando em 1
 }
 
-bool SensorNivelAgua::temAgua() const {
+bool LevelWaterSensor::temAgua() const {
     return digitalRead(_pino) == _nivelComAgua;
 }
