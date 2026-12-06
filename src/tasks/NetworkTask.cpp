@@ -3,13 +3,13 @@
 
 #include "WfiManager/WifiManager.h"
 
-extern WifiManager wifi;
+extern WifiManager wifiManager;
 
-void wifiTask(void *pvParameters) 
+void networkTask(void *pvParameters) 
 {
     while(true) 
     {
-        wifi.reconnect();
+        wifiManager.reconnect();
 
         vTaskDelay(pdMS_TO_TICKS(10));
     }

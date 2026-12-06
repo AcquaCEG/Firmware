@@ -9,25 +9,25 @@ extern CondutSensor condut;
 extern TemperatureSensor temperature;
 extern LevelWaterSensor level;
 
-extern SensorData dados;
+extern SensorData dadosSensores;
 
 void sensorTask(void *pvParameters) 
 {
     while(true)
     {
-        dados.ph = ph.coletarAmostra();
+        dadosSensores.ph = ph.coletarAmostra();
 
         vTaskDelay(pdMS_TO_TICKS(200));
 
-        dados.condut = condut.coletarAmostra();
+        dadosSensores.condut = condut.coletarAmostra();
 
         vTaskDelay(pdMS_TO_TICKS(200));
 
-        dados.temperature = temperature.lerTemperatura();
+        dadosSensores.temperature = temperature.lerTemperatura();
 
         vTaskDelay(pdMS_TO_TICKS(200));
 
-        dados.waterLevel = level.temAgua();
+        dadosSensores.waterLevel = level.temAgua();
 
         vTaskDelay(pdMS_TO_TICKS(200));
     }

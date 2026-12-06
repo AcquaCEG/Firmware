@@ -57,8 +57,6 @@ void setup()
 
     sensorTemperatura.solicitarLeitura();
     sensorPH.iniciarLeituras();
-
-    Serial.println("Iniciando aquecimento...");
 }
 
 void loop()

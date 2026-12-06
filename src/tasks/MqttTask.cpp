@@ -6,7 +6,7 @@
 
 #include "services/PublisherSevice.h"
 
-extern MqttManager mqtt;
+extern MqttManager mqttManager;
 
 void mqttTask(void *pvParameters)
 {
@@ -15,15 +15,15 @@ void mqttTask(void *pvParameters)
 
     while (true)
     {
-        mqtt.reconnect(
+        mqttManager.reconnect(
             config->clientId,
             MQTT_USERNAME,
             MQTT_PASSWORD
         );
 
-        if (mqtt.isConnected())
+        if (mqttManager.isConnected())
         {
-            mqtt.loop();
+            mqttManager.loop();
 
             publicarDados();
         }
