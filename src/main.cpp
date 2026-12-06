@@ -1,5 +1,7 @@
 #include <Arduino.h>
+#include <Arduino_FreeRTOS.h>
 
+#include "tasks/Tasks.h"
 #include "Config/Config.h" // <-- Suas variáveis const char* estão aqui dentro!
 #include "types/SensorData.h"
 
@@ -57,6 +59,10 @@ void setup()
 
     sensorTemperatura.solicitarLeitura();
     sensorPH.iniciarLeituras();
+
+
+    //Tasks
+    
 }
 
 void loop()
