@@ -2,7 +2,7 @@
 
 #include "PublisherSevice.h"
 #include "types/SensorData.h"
-#include "MqttManager/MqttManager.h"
+#include "MqttManager.h"
 
 extern MqttManager mqttManager;
 extern SensorData dados;

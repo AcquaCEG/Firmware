@@ -16,6 +16,8 @@ void sensorTask(void *pvParameters)
 {
     while(true)
     {
+        Serial.println("SensorTask rodando!");
+        /*
         dadosSensores.ph = ph.coletarAmostra();
 
         vTaskDelay(pdMS_TO_TICKS(200));
@@ -29,6 +31,7 @@ void sensorTask(void *pvParameters)
         vTaskDelay(pdMS_TO_TICKS(200));
 
         dadosSensores.waterLevel = level.temAgua();
+        */
 
         vTaskDelay(pdMS_TO_TICKS(200));
     }

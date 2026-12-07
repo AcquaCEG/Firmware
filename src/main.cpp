@@ -7,10 +7,12 @@
 
 #include "Drivers.h"
 
-#include "DeviceIdentity/DeviceIdentity.h"
+#include "DeviceIdentity.h"
 
-#include <WifiManager.h>
-#include <MqttManager.h>
+#include "WifiManager.h"
+#include "MqttManager.h"
+
+MqttTaskConfig mqttConfig;
 
 // Sensores
 PhSensor sensorPH(PH);
@@ -62,7 +64,32 @@ void setup()
 
 
     //Tasks
-    
+    xTaskCreate(
+        sensorTask,
+        "SensorTask",
+        2048,
+        NULL,
+        1,
+        NULL
+    );
+
+    xTaskCreate(
+        mqttTask,
+        "MqttTask",
+        4096,
+        &mqttConfig,
+        2,
+        NULL
+    );
+
+    xTaskCreate(
+        networkTask,
+        "NetworkTask",
+        2048,
+        NULL,
+        2,
+        NULL
+    );
 }
 
 void loop()

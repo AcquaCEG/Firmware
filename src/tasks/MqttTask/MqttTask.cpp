@@ -1,7 +1,7 @@
 #include <Arduino.h>
 #include <Arduino_FreeRTOS.h>
 
-#include "MqttManager/MqttManager.h"
+#include "MqttManager.h"
 #include "MqttTask.h"
 
 #include "services/PublisherSevice.h"
@@ -15,6 +15,8 @@ void mqttTask(void *pvParameters)
 
     while (true)
     {
+        Serial.println("MqttTask Rodando!");
+        
         mqttManager.reconnect(
             config->clientId,
             MQTT_USERNAME,
@@ -27,6 +29,7 @@ void mqttTask(void *pvParameters)
 
             publicarDados();
         }
+            
 
         vTaskDelay(pdMS_TO_TICKS(100));
     }
