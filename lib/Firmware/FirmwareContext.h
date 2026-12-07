@@ -35,19 +35,19 @@ extern const uint8_t CICLOS_AQUECIMENTO;
 // Controle
 // ======================
 
-extern bool turnoPH;
+bool turnoPH = true;
 
-extern bool aquecimentoConcluido;
-extern uint8_t ciclosConcluidos;
+bool aquecimentoConcluido = false;
+uint8_t ciclosConcluidos = 0;
 
-extern unsigned long inicioTurno;
-extern unsigned long ultimaLeitura;
+unsigned long ultimaLeitura = 0;
+unsigned long inicioTurno = 0;
 
-extern float ultimoPH;
-extern float ultimaCondutividade;
+float ultimoPH = NAN;
+float ultimaCondutividade = NAN;
+float ultimaTemperatura = NAN;
+bool ultimoNivelAgua = false;
 
-extern float ultimaTemperatura;
-extern bool ultimoNivelAgua;
-extern bool dadosProntos;
+bool dadosProntos = false;
 
 #endif
