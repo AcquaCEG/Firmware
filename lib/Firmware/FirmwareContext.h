@@ -43,6 +43,8 @@ uint8_t ciclosConcluidos = 0;
 unsigned long ultimaLeitura = 0;
 unsigned long inicioTurno = 0;
 
+extern String dynamicClientId;
+
 float ultimoPH = NAN;
 float ultimaCondutividade = NAN;
 float ultimaTemperatura = NAN;

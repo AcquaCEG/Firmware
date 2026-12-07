@@ -4,7 +4,7 @@
 #include <Arduino.h>
 #include <PubSubClient.h>
 #include <WiFiS3.h>
-#include "Config.h"
+#include "GeracaoTopico.h"
 
 class MqttManager
 {
@@ -34,7 +34,6 @@ public:
 private:
     const char* _host = MQTT_BROKER;
     const uint16_t _port = MQTT_PORT;
-    const char* _topic = MQTT_TOPIC;
 
     PubSubClient _client;
 };

@@ -1,4 +1,6 @@
 #include "MqttManager.h"
+#include "GeracaoTopico.h"
+#include "FirmwareContext.h"
 
 MqttManager::MqttManager(Client& wifiClient)
     : _client(wifiClient)
@@ -53,8 +55,10 @@ void MqttManager::loop()
 
 bool MqttManager::publish(const char* payload)
 {
+    String _topic = gerarTopicoSensores(dynamicClientId);
+
     if (!_client.connected())
         return false;
         
-    return _client.publish(_topic, payload);
+    return _client.publish(_topic.c_str(), payload);
 }

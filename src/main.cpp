@@ -9,8 +9,7 @@
 #include "Inicializacao.h"
 
 #include <Firmware.h>
-
-String dynamicClientId = "";
+#include "FirmwareContext.h"
 
 void setup()
 {
